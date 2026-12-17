@@ -1,0 +1,274 @@
+@media (min-width: 901px) {
+  .service-hero__image--access {
+    left: 28%;
+    width: min(71vw, 1363px);
+    aspect-ratio: 1363 / 828;
+    object-fit: cover;
+    mask-image: linear-gradient(to right, transparent 16%, #000 32%);
+  }
+}
+
+.access-uses,
+.access-flow {
+  background: #e6ecf5;
+}
+
+.access-cards li {
+  padding: clamp(20px, 2.1vw, 40px);
+  border-radius: 20px;
+  color: #fff;
+  background: var(--color-ink);
+
+  & h3 {
+    color: #ffa900;
+  }
+}
+
+.access-devices,
+.access-scope {
+  border-top: 1px solid #e6ecf5;
+}
+
+.access-devices .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 3vw, 50px);
+}
+
+.access-devices__intro {
+  & h2 span {
+    display: block;
+    font-size: clamp(22px, 2.1vw, 40px);
+  }
+
+  & p {
+    margin-top: 20px;
+    color: var(--color-text);
+    font-size: clamp(16px, 1.2vw, 20px);
+  }
+
+  & img {
+    width: min(100%, 777px);
+    margin-bottom: -50px;
+  }
+}
+
+.access-devices__list {
+  grid-template-columns: 1fr;
+  margin: 0;
+  gap: 10px;
+
+  & li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-brand);
+    font-size: clamp(18px, 1.3vw, 24px);
+  }
+}
+
+.access-flow__steps,
+.access-stages__list {
+  counter-reset: step;
+
+  & li {
+    counter-increment: step;
+
+    &::before {
+      content: counter(step, decimal-leading-zero);
+      font-weight: 700;
+      letter-spacing: -.05em;
+      line-height: .85;
+    }
+  }
+}
+
+.access-flow__steps {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  & li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--color-ink);
+    overflow-wrap: anywhere;
+
+    &::before {
+      color: #ffa900;
+      font-size: clamp(32px, 3vw, 60px);
+      padding: 12px 12px 12px 0;
+      border-right: 1px solid #e6ecf5;
+    }
+  }
+}
+
+.access-flow__example {
+  margin-top: clamp(26px, 3vw, 50px);
+  color: var(--color-text);
+
+  & .badge {
+    margin-bottom: 10px;
+  }
+}
+
+.access-split {
+  overflow: clip;
+
+  & .container {
+    position: relative;
+  }
+
+  & .service-benefits {
+    gap: clamp(16px, 2.3vw, 40px);
+  }
+}
+
+.access-split__content {
+  position: relative;
+  z-index: 1;
+  width: 66%;
+
+  & > p {
+    margin-top: 20px;
+    font-size: clamp(16px, 1.2vw, 20px);
+    color: var(--color-text);
+  }
+}
+
+.access-split__image {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 31%;
+}
+
+.access-split--systems {
+  background: #f6f9fd;
+
+  & .access-split__image {
+    right: -5%;
+    width: 40%;
+  }
+
+  & li {
+    padding: clamp(20px, 2.1vw, 40px);
+  }
+}
+
+.access-split__note {
+  padding-left: 28px;
+  background: url("../assets/implementation-imgChevronRight.svg") left top / 24px no-repeat;
+}
+
+.access-examples {
+  background: #dae2ee;
+
+  & li {
+    background: #e6ecf5;
+    box-shadow: 0 19px 26px -14px #3768ad4d;
+  }
+
+  & h3 {
+    color: var(--color-ink);
+    font-size: clamp(24px, 2.1vw, 40px);
+    line-height: 1.2;
+  }
+}
+
+.access-scope__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: clamp(28px, 3vw, 50px) 0 0;
+  color: var(--color-text);
+
+  & li {
+    padding-left: 16px;
+    border-left: 4px solid #ffa900;
+  }
+
+  & h3 {
+    color: var(--color-ink);
+    margin-bottom: 12px;
+    font-size: clamp(20px, 1.4vw, 24px);
+  }
+}
+
+.access-stages__list {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  font-weight: 400;
+
+  & li::before {
+    display: block;
+    margin-bottom: 20px;
+    font-size: clamp(80px, 8vw, 150px);
+    color: #e6ecf5;
+  }
+}
+
+@media (max-width: 1440px) {
+  .access-stages__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .access-flow__steps li {
+    flex-direction: column;
+    align-items: flex-start;
+
+    &::before {
+      padding: 0;
+      border: 0;
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .access-flow__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .access-scope__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .access-devices .container {
+    grid-template-columns: 1fr;
+  }
+
+  .access-devices__intro img {
+    margin-bottom: 0;
+  }
+
+  .access-split__content {
+    width: 100%;
+  }
+
+  .access-split .access-split__image {
+    position: static;
+    transform: none;
+    width: min(85%, 380px);
+    margin: 24px auto 0;
+  }
+
+  .access-stages__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .access-flow__steps,
+  .access-scope__list,
+  .access-stages__list {
+    grid-template-columns: 1fr;
+  }
+
+  .access-flow__steps li {
+    flex-direction: row;
+    align-items: center;
+  }
+}

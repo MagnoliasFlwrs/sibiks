@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API и интеграции — Сибикс</title>
+    <link rel="icon" href="assets/implementation-img.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/api.css">
+    <script src="js/main.js" defer>
+    </script>
+  </head>
+  <body class="implementation">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html" aria-label="Сибикс — главная">
+          <img class="" src="assets/implementation-img.svg" alt="">
+          <span class="brand__name">
+          СИБИКС
+        </span>
+        </a>
+        <nav class="navigation" id="navigation" aria-label="Основная навигация">
+          <a class="navigation__link" href="implementation.html">
+            Битрикс24
+          </a>
+          <a class="navigation__link" href="implementation.html#work">
+            Разработка
+          </a>
+          <a class="navigation__link" href="implementation.html#work">
+            1С
+          </a>
+          <a class="navigation__link" href="implementation.html#cases">
+            Кейсы
+          </a>
+          <a class="navigation__link" href="implementation.html#company">
+            Компания
+          </a>
+        </nav>
+        <button class="button" type="button" data-open-quote>
+          Получить КП
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navigation">
+          <img class="" src="assets/home-imgMenu.svg" alt="">
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="service-hero service-hero--development">
+        <div class="container service-hero__inner">
+          <div class="service-hero__content">
+            <p class="breadcrumb">
+              Разработка / API и интеграции
+            </p>
+            <h1>
+              <strong>
+                API и интеграции
+              </strong>
+            </h1>
+            <p class="service-hero__description">
+              Связываем CRM, 1С, сайты, внешние сервисы, базы данных и собственное ПО. Разрабатываем API и системные интеграции под бизнес-логику компании.
+            </p>
+            <button class="button" type="button" data-open-quote>
+              Получить КП
+            </button>
+          </div>
+          <img class="service-hero__image service-hero__image--api" src="assets/api/hero.png" width="1024" height="577" alt="" fetchpriority="high">
+        </div>
+      </section>
+
+      <section class="section container service-intro">
+        <div>
+          <h2>
+            Что такое API и системная интеграция
+          </h2>
+          <p>
+            Это программная связь между системами, которая позволяет им автоматически обмениваться данными и запускать действия без ручного переноса информации.
+          </p>
+        </div>
+        <div class="service-intro__note">
+          <h3>
+            Не просто «соединить две программы»
+          </h3>
+          <p>
+            Проектируем, какие данные передаются, когда запускается обмен, какая система является источником и что делать при ошибках.
+          </p>
+        </div>
+      </section>
+
+      <section class="section service-features">
+        <div class="container service-features__intro">
+          <h2>
+            Как может работать интеграция
+          </h2>
+        </div>
+        <div class="container">
+          <ul class="service-features__grid service-features__grid--three">
+            <li>
+              <img src="assets/api/realtime.svg" alt="">
+              <div>
+                <h3>
+                  В реальном времени
+                </h3>
+                <p>
+                  Данные передаются сразу после события.
+                </p>
+              </div>
+            </li>
+            <li>
+              <img src="assets/api/schedule.svg" alt="">
+              <div>
+                <h3>
+                  По расписанию
+                </h3>
+                <p>
+                  Система синхронизирует данные через заданные интервалы.
+                </p>
+              </div>
+            </li>
+            <li>
+              <img src="assets/api/webhook.svg" alt="">
+              <div>
+                <h3>
+                  По событию / webhook
+                </h3>
+                <p>
+                  Обмен запускается только при нужном действии.
+                </p>
+              </div>
+            </li>
+            <li>
+              <img src="assets/api/outgoing.svg" alt="">
+              <div>
+                <h3>
+                  Односторонний обмен
+                </h3>
+                <p>
+                  Данные идут из одной системы в другую.
+                </p>
+              </div>
+            </li>
+            <li>
+              <img src="assets/api/sync.svg" alt="">
+              <div>
+                <h3>
+                  Двусторонний обмен
+                </h3>
+                <p>
+                  Обе системы передают изменения друг другу.
+                </p>
+              </div>
+            </li>
+            <li>
+              <img src="assets/api/middleware.svg" alt="">
+              <div>
+                <h3>
+                  Через интеграционный слой
+                </h3>
+                <p>
+                  Отдельный сервис связывает несколько систем и правила обмена.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section exchange-control">
+        <div class="container">
+          <h2>
+            Интеграция должна не только передавать данные,
+            <br>
+            но и контролировать обмен
+          </h2>
+          <img class="exchange-control__image" src="assets/api/control.png" width="1672" height="941" alt="">
+          <ul class="service-benefits exchange-control__grid">
+            <li>
+              <h3>
+                Валидация данных
+              </h3>
+              <p>
+                Проверяем обязательные поля и формат до передачи.
+              </p>
+            </li>
+            <li>
+              <h3>
+                Логи обмена
+              </h3>
+              <p>
+                Фиксируем успешные операции и ошибки.
+              </p>
+            </li>
+            <li>
+              <h3>
+                Повторные попытки
+              </h3>
+              <p>
+                При временном сбое обмен может запускаться повторно.
+              </p>
+            </li>
+            <li>
+              <h3>
+                Контроль доступа
+              </h3>
+              <p>
+                API получает только необходимые права и действия.
+              </p>
+            </li>
+            <li>
+              <h3>
+                Сопоставление данных
+              </h3>
+              <p>
+                Определяем соответствие полей, статусов и справочников.
+              </p>
+            </li>
+            <li>
+              <h3>
+                Обработка исключений
+              </h3>
+              <p>
+                Отдельно проектируем нестандартные и конфликтные ситуации.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section service-tasks">
+        <div class="container">
+          <h2>
+            Какие функции можно реализовать
+          </h2>
+          <ol class="service-tasks__grid">
+            <li>
+              <div>
+                <h3>
+                  REST API
+                </h3>
+                <p>
+                  Методы для получения и изменения данных вашей системы.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>
+                  Webhook-обработчики
+                </h3>
+                <p>
+                  Прием и обработка событий от внешних сервисов.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>
+                  Интеграционный сервис
+                </h3>
+                <p>
+                  Промежуточный слой для связи нескольких систем.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>
+                  Коннекторы
+                </h3>
+                <p>
+                  Модули связи с конкретными сервисами и API.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>
+                  Фоновый обмен
+                </h3>
+                <p>
+                  Очереди, задачи по расписанию и пакетная синхронизация.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>
+                  Административный интерфейс
+                </h3>
+                <p>
+                  Настройки, статусы обмена, журналы и управление интеграцией.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section pricing">
+        <div class="container">
+          <h2>
+            Из чего состоит стоимость разработки API и интеграции
+          </h2>
+          <p class="section__description">
+            Стоимость зависит от количества систем, состояния их API, состава данных и сложности бизнес-логики обмена.
+          </p>
+          <p class="pricing__note">
+            Сначала разбираем системы и схему обмена. После этого оцениваем разработку, сроки и этапы проекта.
+          </p>
+          <ul class="pricing__factors pricing__factors--four">
+            <li>
+              Количество систем
+            </li>
+            <li>
+              Наличие API
+            </li>
+            <li>
+              Объем данных
+            </li>
+            <li>
+              Направления обмена
+            </li>
+            <li>
+              Реальное время
+            </li>
+            <li>
+              Бизнес-логика
+            </li>
+            <li>
+              Авторизация
+            </li>
+            <li>
+              Обработка ошибок
+            </li>
+          </ul>
+          <button class="button" type="button" data-open-quote>
+            Получить КП
+            <img src="assets/implementation-imgArrowRight.svg" alt="">
+          </button>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <div class="container final-cta__inner">
+          <h2>
+            Обсудим внедрение Битрикс24 в вашей компании
+          </h2>
+          <button class="button button--white" type="button" data-open-quote>
+            Получить КП
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" id="company">
+      <div class="container">
+        <div class="site-footer__top">
+          <div class="site-footer__brand">
+            <a href="index.html">
+              СИБИКС
+            </a>
+            <p>
+              СИНТЕЗ БИЗНЕСА
+              <br>
+              И КОМПЬЮТЕРНЫХ СИСТЕМ
+            </p>
+          </div>
+          <div class="site-footer__advantages">
+            <h3>
+              Почему СИБИКС?
+            </h3>
+            <span>
+          17+ лет
+          <br>
+          разработки
+          </span>
+            <span>
+          9+ лет
+          <br>
+          с Битрикс24
+          </span>
+            <span>
+          1С
+          </span>
+            <span>
+          Интеграции
+          </span>
+          </div>
+        </div>
+        <div class="site-footer__columns">
+          <div class="site-footer__column">
+            <h3>
+              Компания
+            </h3>
+            <button class="site-footer__link" type="button" data-open-quote>
+              О компании
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Преимущества Сибикс
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Наша команда
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Технологии и компетенции
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Реквизиты и контакты
+            </button>
+            <button class="site-footer__link" type="button" data-open-policy>
+              Политика обработки персональных данных
+            </button>
+            <button class="site-footer__link" type="button" data-open-policy>
+              Политика в отношении cookie
+            </button>
+          </div>
+          <div class="site-footer__column">
+            <h3>
+              Битрикс24
+            </h3>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Внедрение Битрикс24
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Настройка Битрикс24
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Доработка Битрикс24
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Автоматизация Битрикс24
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Интеграция Битрикс24
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Интеграция Битрикс24 с 1С
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Разработка приложений для Битрикс24
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Бизнес-процессы Битрикс24
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Аудит Битрикс24
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Техническое сопровождение Битрикс24
+            </button>
+          </div>
+          <div class="site-footer__column">
+            <h3>
+              Разработка
+            </h3>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Разработка B2B-кабинетов
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Разработка прикладного ПО
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Системы управления доступом
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              API и интеграции
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Доработка существующих систем
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Техническое сопровождение
+            </button>
+          </div>
+          <div class="site-footer__column">
+            <h3>
+              Автоматизация и ML
+            </h3>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Автоматизация бизнес-процессов
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Ручные операции, согласования, заявки, документы и обмен данными
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Проектирование и внедрение автоматизации
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Машинное обучение для бизнеса
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              ML в реальных бизнес-процессах: где применяется и зачем
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Разработка и внедрение ML-решений
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Индивидуальные ML-решения
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Заказная ML-разработка
+            </button>
+          </div>
+          <div class="site-footer__column">
+            <h3>
+              1С и интеграции
+            </h3>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Доработка 1С
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Интеграция 1С с Битрикс24
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Интеграция 1С с интернет-магазином
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Кейсы
+            </button>
+            <button class="site-footer__link" type="button" data-open-quote>
+              Блог / Экспертиза
+            </button>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>
+            © Все права защищены · 2009–2026
+          </p>
+          <span>
+          Социальные сети и видео
+        </span>
+          <div class="socials" aria-label="Социальные сети">
+            <img class="socials__icon" src="assets/home-imgRutube.svg" alt="Rutube">
+            <img class="socials__icon" src="assets/home-imgSocial.webp" alt="Instagram">
+            <img class="socials__icon" src="assets/home-imgGroup873.svg" alt="Telegram">
+            <span class="socials__max">
+          <img class="" src="assets/home-imgRectangle1.webp" alt="">
+          <img class="" src="assets/home-imgVector.svg" alt="">
+          </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <dialog class="case-dialog" aria-labelledby="case-title">
+      <button class="quote__close" type="button" data-close-dialog aria-label="Закрыть">
+        ×
+      </button>
+      <span class="badge">
+        Пример внедрения
+      </span>
+      <h2 id="case-title">
+        ООО «Зебра»
+      </h2>
+      <p>
+        Рекламное агентство
+      </p>
+      <h3>
+        Задача: контроль отдела продаж
+      </h3>
+      <p>
+        CRM, воронки и автоматизация — направления работ, обозначенные в макете.
+      </p>
+      <h3>
+        Результат проекта
+      </h3>
+      <p>
+        Подробное описание и показатели результата пока не предоставлены.
+      </p>
+      <button class="button" type="button" data-open-quote>
+        Обсудить похожую задачу
+      </button>
+    </dialog>
+    <dialog class="quote" aria-labelledby="quote-title">
+      <button class="quote__close" type="button" aria-label="Закрыть форму" data-close-dialog>
+        ×
+      </button>
+      <form class="quote__form">
+        <div class="quote__heading">
+          <h2 id="quote-title">
+            Получить коммерческое предложение
+          </h2>
+          <p>
+            Оставьте данные — подготовим КП и свяжемся с вами.
+          </p>
+        </div>
+        <div class="quote__fields">
+          <label class="field">
+          <span>
+          Ваше имя:
+          </span>
+            <input name="name" autocomplete="name" placeholder="Иван" required>
+          </label>
+          <label class="field">
+          <span>
+          Телефон:
+          </span>
+            <input name="phone" type="tel" autocomplete="tel" placeholder="+375..." required>
+          </label>
+          <label class="field">
+          <span>
+          E-mail:
+          </span>
+            <input name="email" type="email" autocomplete="email" placeholder="name@company.by" required>
+          </label>
+          <label class="field">
+          <span>
+          УНП организации:
+          </span>
+            <input name="company" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" placeholder="000000000">
+          </label>
+        </div>
+        <label class="field">
+        <span>
+          Короткий комментарий
+        </span>
+          <textarea name="comment" placeholder="Ваше сообщение" rows="5">
+        </textarea>
+        </label>
+        <label class="quote__consent">
+          <input type="checkbox" name="consent" required>
+          <span>
+          Я согласен(а) с политикой конфиденциальности и обработкой персональных данных
+        </span>
+        </label>
+        <button class="button button--white" type="submit">
+          Получить КП
+        </button>
+        <p class="quote__status" role="status">
+        </p>
+      </form>
+    </dialog>
+    <dialog class="policy" aria-labelledby="policy-title">
+      <button class="quote__close" type="button" data-close-dialog aria-label="Закрыть">
+        ×
+      </button>
+      <h2 id="policy-title">
+        Конфиденциальность и cookies
+      </h2>
+      <p>
+        Сайт сохраняет только выбранные вами настройки cookies в браузере. Аналитика и рекламные cookies не подключены.
+      </p>
+      <p>
+        Форма работает в демонстрационном режиме: введённые данные не отправляются на сервер.
+      </p>
+      <button class="button" type="button" data-cookie-reset>
+        Изменить выбор cookies
+      </button>
+    </dialog>
+    <aside class="cookies" aria-label="Настройки cookies" hidden>
+      <button class="cookies__close" type="button" data-cookie-choice="dismissed" aria-label="Закрыть уведомление">
+        ×
+      </button>
+      <p>
+        Мы используем файлы cookie, чтобы обеспечить максимальное удобство использования нашего веб-сайта
+        <button class="text-link" type="button" data-open-policy>
+          узнать подробнее »
+        </button>
+      </p>
+      <div class="cookies__actions">
+        <button class="button" type="button" data-cookie-choice="accepted">
+          Принять
+        </button>
+        <button class="button button--outline" type="button" data-cookie-choice="declined">
+          Отклонить
+        </button>
+      </div>
+    </aside>
+  </body>
+
+</html>

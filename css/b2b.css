@@ -1,0 +1,65 @@
+.b2b-exchange {
+  & .section__description {
+    max-width: none;
+    font-size: clamp(16px, 1.2vw, 20px);
+    line-height: 1.3;
+  }
+
+  & h3 {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+}
+
+.work--light {
+  background: var(--color-background);
+
+  & h2 {
+    text-wrap: balance;
+  }
+
+  & .work__illustration {
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    width: min(66vw, 1264px);
+    height: auto;
+    transform: translateY(-45%);
+    mask-image: linear-gradient(to right, #000 84%, transparent 89%);
+  }
+
+  & .work__item {
+    background: #ffffff08;
+    box-shadow: 0 25px 30px -15px #3768ad4d;
+
+    & span {
+      color: #e6ecf5;
+    }
+
+    & h3 {
+      color: var(--color-brand);
+    }
+
+    & p {
+      color: var(--color-text);
+    }
+  }
+
+  @media (max-width: 1300px) {
+    & .work__illustration {
+      width: 52vw;
+      right: 61%;
+    }
+  }
+
+  @media (max-width: 1050px) {
+    & .work__illustration {
+      position: static;
+      width: min(100%, 640px);
+      margin: 0 auto 28px;
+      transform: none;
+      mask-image: none;
+    }
+  }
+}
