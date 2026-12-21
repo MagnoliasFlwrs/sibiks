@@ -1,0 +1,220 @@
+.contact-hero {
+  --veil: linear-gradient(90deg, #fff 45%, #ffffff99 68%, transparent);
+  background:
+    var(--veil),
+    #fff url("../assets/contacts/peaks.png") calc(50% + min(23.24vw, 446px)) 23.53% / min(56.56vw, 1086px) auto no-repeat;
+  border-bottom: 1px solid #e6ecf5;
+
+  & .container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(24px, 3vw, 50px);
+    min-height: 230px;
+  }
+
+  & .service-hero__description {
+    max-width: 680px;
+  }
+
+  & h1 {
+    margin-bottom: 30px;
+    font-size: clamp(40px, 4vw, 70px);
+    line-height: 1.14;
+  }
+}
+
+.contact-hero__details {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+  font-style: normal;
+
+  & p:first-child {
+    font-size: 20px;
+  }
+
+  & p:last-child {
+    color: #616975;
+  }
+}
+
+.contact-hero__phones {
+  display: grid;
+  justify-items: start;
+  color: var(--color-brand);
+  font-size: clamp(26px, 2.4vw, 40px);
+  font-weight: 600;
+}
+
+.contact-channels {
+  & h2 {
+    color: #0f1113;
+  }
+
+  & .section__description {
+    max-width: 1244px;
+  }
+
+  & .service-benefits {
+    font-weight: 400;
+  }
+
+  & li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  & h3 {
+    margin: 0;
+    color: var(--color-ink);
+  }
+
+  & a {
+    color: var(--color-brand);
+  }
+}
+
+.contact-channels__phone {
+  margin-top: auto;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.contact-hero a:hover,
+.contact-channels a:hover {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.company-details {
+  padding-top: 0;
+
+  & .section__description {
+    max-width: 676px;
+  }
+}
+
+.section__description,
+.company-details__record > p {
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.3;
+}
+
+.company-details__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+
+  & > * {
+    border: 1px solid #e6ecf5;
+    border-radius: 20px;
+    background: #fff;
+  }
+}
+
+.company-details__record {
+  padding: 20px;
+  color: var(--color-text);
+
+  & h3 {
+    margin-bottom: 15px;
+    color: var(--color-brand);
+    font-size: clamp(20px, 1.4vw, 24px);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  & dl {
+    margin: 15px 0 0;
+  }
+
+  & dl > div {
+    display: grid;
+    grid-template-columns: 34.3% 1fr;
+    align-items: center;
+    gap: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e6ecf5;
+
+    & + div {
+      margin-top: 15px;
+    }
+  }
+
+  & dt {
+    color: var(--color-ink);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  & dd {
+    margin: 0;
+  }
+}
+
+.company-details__map {
+  position: relative;
+  overflow: hidden;
+
+  & img {
+    position: absolute;
+    width: 120%;
+    height: 123%;
+    top: -11.5%;
+    left: -10%;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 1100px) {
+  .contact-channels li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .company-details__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .company-details__map {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 760px) {
+  .contact-hero {
+    --veil: linear-gradient(#fff, #ffffffeb 40%, transparent 70%);
+    background-position: center, right bottom;
+    background-size: cover, 100% auto;
+
+    & .container {
+      grid-template-columns: 1fr;
+    }
+
+    & h1 {
+      margin-bottom: 16px;
+    }
+  }
+
+  .contact-hero__details {
+    gap: 12px;
+    padding: 16px;
+    background: #ffffffda;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .company-details__record dl > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .company-details__map {
+    min-height: 240px;
+    aspect-ratio: auto;
+  }
+}

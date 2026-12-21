@@ -8,6 +8,12 @@ const quoteForm = document.querySelector('.quote__form');
 const quoteStatus = document.querySelector('.quote__status');
 
 const setMenuState = (isOpen) => {
+  if (!isOpen) {
+    navigation.querySelectorAll('details[open]').forEach((group) => {
+      group.open = false;
+    });
+  }
+
   navigation.classList.toggle('navigation--open', isOpen);
   menuButton.setAttribute('aria-expanded', String(isOpen));
   menuButton.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');

@@ -19,10 +19,6 @@
   }
 }
 
-h2 + .service-features__grid {
-  margin-top: clamp(28px, 3vw, 50px);
-}
-
 .software-components .section__description {
   max-width: none;
   margin-top: clamp(28px, 3vw, 50px);
