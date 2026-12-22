@@ -17,10 +17,11 @@
       <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navigation">
         <img class="" src="assets/home-imgMenu.svg" alt="">
       </button>
+      <a class="home-header__phone" href="tel:+375296390404">
+        +375 (29) 639-04-04
+      </a>
       <p class="home-header__tagline">
-        от сложности
-        <br>
-        к возможности
+        от сложности к возможности
       </p>
       <nav class="navigation" id="navigation" aria-label="Основная навигация">
         <a class="navigation__link" href="index.html">
@@ -90,10 +91,10 @@
             Компания
           </summary>
           <div class="navigation__submenu">
-            <a class="navigation__link" href="about.html">
+            <a class="navigation__link" href="aboutNew.html">
               О компании
             </a>
-            <a class="navigation__link" href="aboutNew.html">
+            <a class="navigation__link" href="aboutNew.html#approach">
               Наш подход
             </a>
             <a class="navigation__link" href="career.html">
@@ -198,13 +199,13 @@
         <img class="ecosystem__orbit ecosystem__orbit--7" src="assets/home-imgEllipse10.svg" alt="">
         <img class="ecosystem__orbit ecosystem__orbit--8" src="assets/home-imgEllipse4.svg" alt="">
         <img class="ecosystem__orbit ecosystem__orbit--9" src="assets/home-imgEllipse9.svg" alt="">
-        <div class="ecosystem__center">
+        <a class="ecosystem__center" href="aboutNew.html" aria-label="Сибикс — о компании">
           <img class="ecosystem__glass" src="assets/home-img3.webp" alt="">
           <img class="ecosystem__logo" src="assets/home-img.svg" alt="">
           <strong>
             СИБИКС
           </strong>
-        </div>
+        </a>
         <a class="ecosystem__service ecosystem__service--bitrix" href="implementation.html">
           <span class="ecosystem__bubble">
             <img class="ecosystem__bubble-glass" src="assets/home-img5.webp" alt="">
@@ -217,7 +218,7 @@
             Внедрение и развитие
           </span>
         </a>
-        <button class="ecosystem__service ecosystem__service--development" type="button" data-open-quote>
+        <a class="ecosystem__service ecosystem__service--development" href="software.html">
           <span class="ecosystem__bubble">
             <img class="ecosystem__bubble-glass" src="assets/home-img5.webp" alt="">
             <img class="ecosystem__icon" src="assets/home-imgProgramingDataProgrammingCodeMonitor.svg" alt="">
@@ -230,8 +231,8 @@
             <br>
             и сервисы
           </span>
-        </button>
-        <button class="ecosystem__service ecosystem__service--integration" type="button" data-open-quote>
+        </a>
+        <a class="ecosystem__service ecosystem__service--integration" href="bitrixIntegration.html">
           <span class="ecosystem__bubble">
             <img class="ecosystem__bubble-glass" src="assets/home-img5.webp" alt="">
             <img class="ecosystem__icon" src="assets/home-imgProgramingDataHierarchyAdd.svg" alt="">
@@ -244,8 +245,8 @@
             <br>
             вашего бизнеса
           </span>
-        </button>
-        <button class="ecosystem__service ecosystem__service--support" type="button" data-open-quote>
+        </a>
+        <a class="ecosystem__service ecosystem__service--support" href="bitrixSupport.html">
           <span class="ecosystem__bubble">
             <img class="ecosystem__bubble-glass" src="assets/home-img5.webp" alt="">
             <img class="ecosystem__icon" src="assets/home-imgSettings.svg" alt="">
@@ -256,8 +257,8 @@
           <span class="ecosystem__description">
             и сопровождение
           </span>
-        </button>
-        <button class="ecosystem__service ecosystem__service--automation" type="button" data-open-quote>
+        </a>
+        <a class="ecosystem__service ecosystem__service--automation" href="bitrixAutomatization.html">
           <span class="ecosystem__bubble">
             <img class="ecosystem__bubble-glass" src="assets/home-img5.webp" alt="">
             <img class="ecosystem__icon" src="assets/home-imgChartLineChartUp.svg" alt="">
@@ -270,7 +271,7 @@
             <br>
             искусственный интеллект
           </span>
-        </button>
+        </a>
       </section>
     </main>
     <footer class="home-footer">
@@ -284,19 +285,22 @@
           </button>
         </div>
         <p>
-          2009–2026, Компания «ВебСити», УНП: 690577680.
-          <br>
-          При копировании материалов ссылка на сайт обязательна!
+          2009–2026, Компания «ВебСити», УНП: 690577680. При копировании материалов ссылка на сайт обязательна!
         </p>
       </div>
-      <div class="socials" aria-label="Социальные сети">
-        <img class="socials__icon" src="assets/home-imgRutube.svg" alt="Rutube">
-        <img class="socials__icon" src="assets/home-imgSocial.webp" alt="Instagram">
-        <img class="socials__icon" src="assets/home-imgGroup873.svg" alt="Telegram">
-        <span class="socials__max">
-          <img class="" src="assets/home-imgRectangle1.webp" alt="">
-          <img class="" src="assets/home-imgVector.svg" alt="">
-        </span>
+      <div class="home-footer__company">
+        <div class="socials" aria-label="Социальные сети">
+          <img class="socials__icon" src="assets/home-imgRutube.svg" alt="Rutube">
+          <img class="socials__icon" src="assets/home-imgSocial.webp" alt="Instagram">
+          <img class="socials__icon" src="assets/home-imgGroup873.svg" alt="Telegram">
+          <span class="socials__max">
+            <img class="" src="assets/home-imgRectangle1.webp" alt="">
+            <img class="" src="assets/home-imgVector.svg" alt="">
+          </span>
+        </div>
+        <p>
+          Частное предприятие «ВебСити»
+        </p>
       </div>
     </footer>
     <dialog class="quote" aria-labelledby="quote-title">
@@ -377,7 +381,7 @@
     </dialog>
     <aside class="cookies" aria-label="Настройки cookies" hidden>
       <button class="cookies__close" type="button" data-cookie-choice="dismissed" aria-label="Закрыть уведомление">
-        ×
+        <img src="assets/home-imgClose.svg" alt="">
       </button>
       <p>
         Мы используем файлы cookie, чтобы обеспечить максимальное удобство использования нашего веб-сайта
