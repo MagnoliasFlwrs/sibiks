@@ -7,21 +7,85 @@ const cookieNotice = document.querySelector('.cookies');
 const quoteForm = document.querySelector('.quote__form');
 const quoteStatus = document.querySelector('.quote__status');
 
+const mobileLayout = window.matchMedia('(max-width: 900px)');
+
+// Берём ссылки из основной навигации, чтобы обе версии меню вели на одни страницы.
+const createMobileMenu = () => {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'mobile-menu';
+  dialog.setAttribute('aria-label', 'Меню');
+  dialog.id = 'mobile-menu';
+  const menu = navigation.cloneNode(true);
+  menu.removeAttribute('id');
+  menu.className = 'mobile-menu__links';
+  menu.querySelector('a[href="index.html"]')?.remove();
+
+  const groups = menu.querySelectorAll('details');
+  groups.forEach((group) => group.setAttribute('name', 'mobile-services'));
+  groups[0].querySelector('summary').textContent = 'Внедрение Битрикс24';
+  groups[1].querySelector('summary').textContent = 'Разработка ПО';
+  menu.querySelector(':scope > a[href="bitrixIntegration.html"]').textContent = '1С и Интеграция';
+
+  const automation = document.createElement('a');
+  automation.href = 'bitrixAutomatization.html';
+  automation.textContent = 'Автоматизация и AI';
+  groups[2].before(automation);
+
+  const close = document.createElement('button');
+  close.className = 'mobile-menu__close';
+  close.setAttribute('aria-label', 'Закрыть меню');
+  close.addEventListener('click', () => setMenuState(false));
+  const quote = document.createElement('button');
+  quote.className = 'button';
+  quote.dataset.openQuote = '';
+  quote.textContent = 'Получить КП';
+  const phone = document.createElement('a');
+  phone.className = 'mobile-menu__phone';
+  phone.href = 'tel:+375296390404';
+  phone.textContent = '+375 (29) 639-04-04';
+
+  dialog.append(close, menu, quote, phone);
+  dialog.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setMenuState(false);
+  });
+  dialog.addEventListener('cancel', () => setMenuState(false));
+  document.body.append(dialog);
+  return dialog;
+};
+
+const mobileMenu = createMobileMenu();
+
+const syncMenuTarget = () => {
+  menuButton.setAttribute('aria-controls', mobileLayout.matches ? mobileMenu.id : navigation.id);
+};
+
+syncMenuTarget();
+
 const setMenuState = (isOpen) => {
+  if (isOpen && mobileLayout.matches) {
+    mobileMenu.showModal();
+    mobileMenu.scrollTop = 0;
+  } else if (mobileMenu.open) {
+    mobileMenu.close();
+    mobileMenu.querySelectorAll('details[open]').forEach((group) => {
+      group.open = false;
+    });
+  }
+
   if (!isOpen) {
     navigation.querySelectorAll('details[open]').forEach((group) => {
       group.open = false;
     });
   }
 
-  navigation.classList.toggle('navigation--open', isOpen);
+  navigation.classList.toggle('navigation--open', isOpen && !mobileLayout.matches);
   menuButton.setAttribute('aria-expanded', String(isOpen));
   menuButton.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
 };
 
 const openDialog = (dialog) => {
-  document.querySelectorAll('dialog[open]').forEach((openDialog) => openDialog.close());
   setMenuState(false);
+  document.querySelectorAll('dialog[open]').forEach((openDialog) => openDialog.close());
   dialog.showModal();
 };
 
@@ -43,6 +107,11 @@ const saveCookieChoice = (choice) => {
   cookieNotice.hidden = true;
 };
 
+mobileLayout.addEventListener('change', () => {
+  setMenuState(false);
+  syncMenuTarget();
+});
+
 menuButton.addEventListener('click', () => {
   setMenuState(menuButton.getAttribute('aria-expanded') !== 'true');
 });
@@ -52,7 +121,7 @@ navigation.addEventListener('click', (event) => {
 });
 
 document.addEventListener('click', (event) => {
-  if (!event.target.closest('.navigation, .menu-toggle')) setMenuState(false);
+  if (!event.target.closest('.navigation, .menu-toggle, .mobile-menu')) setMenuState(false);
   if (event.target.closest('[data-open-quote]')) openDialog(quoteDialog);
   if (event.target.closest('[data-open-policy]')) openDialog(policyDialog);
   if (event.target.closest('[data-open-case]') && caseDialog) openDialog(caseDialog);
@@ -102,6 +171,7 @@ const initializeEcosystemMotion = () => {
   let orbitPoints = [];
   let orbitCenter = { x: 0, y: 0 };
   let activeIndex = 0;
+  let arcDirection = 1;
   let currentAngle = 0;
   let departureAngle = 0;
   let destinationAngle = 0;
@@ -125,7 +195,7 @@ const initializeEcosystemMotion = () => {
       const offsetY = bubble.top - bounds.top + bubble.height / 2 - orbitCenter.y;
       return {
         index,
-        angle: normalizeAngle(Math.atan2(offsetY, offsetX)),
+        angle: Math.atan2(offsetY, offsetX),
         radius: Math.hypot(offsetX, offsetY),
         size: bubble.width * 1.2,
       };
@@ -137,7 +207,7 @@ const initializeEcosystemMotion = () => {
   // Радиус плавно меняется между пунктами: траектория проходит через все иконки,
   // но всегда огибает центр по орбите, в том числе при смене цели на полпути.
   const getOrbitRadius = (angle) => {
-    const normalized = normalizeAngle(angle);
+    const normalized = normalizeAngle(angle + Math.PI) - Math.PI;
     const nextIndex = orbitPoints.findIndex((point) => point.angle > normalized);
     const next = orbitPoints[nextIndex === -1 ? 0 : nextIndex];
     const previous = orbitPoints[(nextIndex === -1 ? orbitPoints.length : nextIndex || orbitPoints.length) - 1];
@@ -175,7 +245,15 @@ const initializeEcosystemMotion = () => {
         services[activeIndex].classList.add('ecosystem__service--highlighted');
       }
       if (hoveredIndex === null && focusedIndex === null && timestamp - arrivedAt > 1100) {
-        selectService((activeIndex + 1) % services.length, timestamp, true);
+        // На телефоне движемся по видимой дуге туда и обратно.
+        if (mobileLayout.matches) {
+          const position = orbitPoints.findIndex((point) => point.index === activeIndex);
+          if (position === 0) arcDirection = 1;
+          if (position === orbitPoints.length - 1) arcDirection = -1;
+          selectService(orbitPoints[position + arcDirection].index, timestamp);
+        } else {
+          selectService((activeIndex + 1) % services.length, timestamp, true);
+        }
       }
     }
     animationFrame = requestAnimationFrame(renderFrame);

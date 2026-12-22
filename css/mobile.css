@@ -1,0 +1,325 @@
+dialog.mobile-menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 0 20px;
+  color: var(--color-ink);
+  background: var(--color-background);
+  overscroll-behavior: contain;
+
+  & .mobile-menu__close {
+    display: block;
+    margin-left: auto;
+    width: 64px;
+    height: 64px;
+    background: transparent url("../assets/mobile/close.svg") center no-repeat;
+  }
+
+  & .button {
+    margin: 15px 20px;
+  }
+
+  & .mobile-menu__phone {
+    display: block;
+    padding: 20px;
+    color: var(--color-brand);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+
+.mobile-menu__links {
+  & > a,
+  & .navigation__group summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 700;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  & .navigation__group:not(:last-child) summary::after {
+    display: block;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: url("../assets/mobile/chevron.svg") center no-repeat;
+    transform: none;
+  }
+
+  & .navigation__group[open] summary {
+    color: var(--color-brand);
+
+    &::after {
+      transform: rotate(90deg);
+    }
+  }
+
+  & .navigation__submenu {
+    padding: 0 20px 10px 36px;
+    gap: 0;
+
+    & a {
+      padding-block: 12px;
+    }
+  }
+}
+
+body.home {
+  --scene-unit: min(.25vw, 1.25px);
+  height: auto;
+  min-height: 100dvh;
+  overflow: clip;
+
+  & .home-header,
+  & .home-intro,
+  & .home-footer,
+  & .ecosystem {
+    position: relative;
+    inset: auto;
+    max-width: 500px;
+    margin-inline: auto;
+  }
+
+  & .home-header {
+    padding: 20px;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  & .home-header__phone {
+    font-size: 20px;
+  }
+
+  & .home-header__tagline,
+  & .home-scenery__rail,
+  & .home-scenery__wordmark,
+  & .home-scenery__lynx,
+  & .ecosystem__orbit,
+  & .ecosystem__desktop-text {
+    display: none;
+  }
+
+  & .home-main {
+    display: flex;
+    flex-direction: column;
+    position: static;
+    height: auto;
+  }
+
+  & .home-scenery {
+    height: 1153px;
+    mask-image: linear-gradient(#000 66%, transparent);
+  }
+
+  & .home-scenery__mountains {
+    top: -20px;
+    left: calc(50% - 273px);
+    width: 867px;
+    height: 1156px;
+  }
+
+  & .home-intro {
+    display: contents;
+  }
+
+  & .home-intro__title,
+  & .home-intro__description,
+  & .home-stats {
+    position: relative;
+    width: min(100%, 500px);
+    margin: 0 auto;
+    padding-inline: 20px;
+  }
+
+  & .home-intro__title {
+    gap: 20px;
+    font-size: 35px;
+    line-height: 45px;
+
+    & strong {
+      margin: 0;
+      font-size: min(15vw, 60px);
+      line-height: 45px;
+    }
+  }
+
+  & .home-intro__description {
+    max-width: 500px;
+    padding-block: 23px 20px;
+    padding-right: max(20px, min(100vw, 500px) - 265px);
+    font-size: 18px;
+    line-height: 23px;
+  }
+
+  & .ecosystem {
+    width: 100%;
+    aspect-ratio: 400 / 511;
+    transform: none;
+    font-size: min(5vw, 22px);
+    background:
+      url("../assets/mobile/outer.svg") 87% 90% / 28.75% 83.76% no-repeat,
+      url("../assets/mobile/middle.svg") 45% 84.4% / 11.5% 8.8% no-repeat,
+      url("../assets/mobile/inner.svg") 32% 28% / 29.25% 46.38% no-repeat;
+  }
+
+  & .ecosystem__center {
+    left: -22.5%;
+    top: 28%;
+    width: 55%;
+
+    & strong {
+      top: 67.55%;
+      left: 50.55%;
+      font-size: calc(14.33 * var(--scene-unit));
+    }
+  }
+
+  & .ecosystem__logo {
+    left: 18.7%;
+    top: -3.1%;
+    width: 72%;
+  }
+
+  & .ecosystem__service {
+    display: grid;
+    grid-template-columns: calc(50 * var(--scene-unit)) 1fr;
+    column-gap: 5px;
+    row-gap: 5px;
+    width: max-content;
+    line-height: 1.3;
+  }
+
+  & .ecosystem__bubble {
+    grid-row: span 2;
+    width: 100%;
+    align-self: center;
+  }
+
+  & .ecosystem__icon {
+    width: 48%;
+    height: 48%;
+    left: 26%;
+    top: 26%;
+  }
+
+  & .ecosystem__description {
+    margin: 0;
+    font-size: min(3.5vw, 16px);
+  }
+
+  & .ecosystem__service--automation {
+    top: 2.15%;
+    left: 5.25%;
+  }
+
+  & .ecosystem__service--bitrix {
+    top: 24.46%;
+    left: 30.25%;
+  }
+
+  & .ecosystem__service--development {
+    top: 45%;
+    left: 36.5%;
+  }
+
+  & .ecosystem__service--support {
+    top: 65.56%;
+    left: 30.25%;
+
+    & strong {
+      max-width: 7em;
+      line-height: .9;
+    }
+  }
+
+  & .ecosystem__service--integration {
+    top: 86.1%;
+    left: 7.25%;
+  }
+
+  & .home-stats {
+    order: 1;
+    flex-wrap: wrap;
+    padding-block: 20px;
+    gap: 20px;
+  }
+
+  & .home-stats__item {
+    font-size: 16px;
+
+    & strong {
+      font-size: 35px;
+    }
+
+    &:first-child {
+      min-width: 89px;
+    }
+
+    & + .home-stats__item {
+      padding-left: 20px;
+    }
+
+    &:last-child {
+      width: 100%;
+      padding: 0;
+      border: 0;
+
+      & br {
+        display: none;
+      }
+    }
+  }
+
+  & .home-footer {
+    padding: 20px;
+    font-size: 12px;
+    gap: 20px;
+  }
+
+  & .home-footer__legal {
+    display: grid;
+    gap: 10px;
+
+    & > div {
+      gap: 10px;
+    }
+
+    & p {
+      max-width: 340px;
+      width: auto;
+      padding: 10px 0 0;
+      border: 0;
+      border-top: 1px solid #e6ecf5;
+    }
+  }
+
+  & .home-footer__company {
+    justify-self: stretch;
+    gap: 20px;
+  }
+
+  & .socials {
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  & .socials__max {
+    mask: none;
+  }
+
+  & .socials__icon,
+  & .socials__max {
+    width: 50px;
+    height: 50px;
+  }
+}

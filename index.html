@@ -15,7 +15,10 @@
   <body class="home">
     <header class="home-header">
       <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navigation">
-        <img class="" src="assets/home-imgMenu.svg" alt="">
+        <picture>
+          <source media="(max-width: 900px)" srcset="assets/mobile/menu.svg">
+          <img src="assets/home-imgMenu.svg" alt="">
+        </picture>
       </button>
       <a class="home-header__phone" href="tel:+375296390404">
         +375 (29) 639-04-04
@@ -215,7 +218,12 @@
             Битрикс24
           </strong>
           <span class="ecosystem__description">
-            Внедрение и развитие
+            <span class="ecosystem__desktop-text">
+              Внедрение и развитие
+            </span>
+            <span class="ecosystem__mobile-text">
+              и сопровождение
+            </span>
           </span>
         </a>
         <a class="ecosystem__service ecosystem__service--development" href="software.html">
